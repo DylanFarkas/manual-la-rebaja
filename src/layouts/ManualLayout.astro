@@ -1,0 +1,226 @@
+---
+import '../styles/index.css';
+import { ShoppingCart, Home, BookOpen, Settings, MessageCircle, ChevronRight } from 'lucide-react';
+import ThemeToggle from '../components/ThemeToggle';
+import ParticleBackground from '../components/ParticleBackground';
+import { ViewTransitions } from 'astro:transitions';
+
+interface Props {
+  title: string;
+  currentPage: string;
+}
+
+const { title, currentPage } = Astro.props;
+
+const sections = [
+  { id: '/', title: 'Inicio', icon: 'Home' },
+  { id: '/introduccion', title: 'Introducción', icon: 'BookOpen' },
+  { id: '/interfaz', title: 'Conoce la interfaz', icon: 'Settings' },
+  { id: '/flujos/home', title: 'Explorar el Home', icon: 'Home' },
+  { id: '/flujos/asistente', title: 'Asistente Virtual', icon: 'MessageCircle' },
+  { id: '/flujos/cuenta', title: 'Mi Cuenta', icon: 'Settings' },
+  { id: '/flujos/compra', title: 'Proceso de Compra', icon: 'ShoppingCart' },
+  { id: '/preguntas-frecuentes', title: 'Preguntas Frecuentes', icon: 'BookOpen' },
+  { id: '/soporte', title: 'Soporte Técnico', icon: 'MessageCircle' },
+  { id: '/glosario', title: 'Glosario', icon: 'BookOpen' },
+];
+
+const currentIndex = sections.findIndex(s => s.id === currentPage);
+const progress = ((currentIndex + 1) / sections.length) * 100;
+---
+
+<!DOCTYPE html>
+<html lang="es" class="dark:bg-gray-950">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} - Manual de Usuario La Rebaja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <ViewTransitions />
+    <script is:inline>
+      // Inicializar tema antes del renderizado para evitar flash
+      const theme = localStorage.getItem('theme') || 'light';
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+      
+      // Mantener el tema durante las transiciones
+      document.addEventListener('astro:before-swap', (e) => {
+        const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        if (currentTheme === 'dark') {
+          e.newDocument.documentElement.classList.add('dark');
+        }
+      });
+    </script>
+    <style is:inline>
+      /* Prevenir flash de tema */
+      html {
+        background-color: #fff;
+      }
+      html.dark {
+        background-color: #030712;
+      }
+      
+      /* Transición suave */
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+  </head>
+  <body class="bg-white dark:bg-gray-950">
+    <div class="min-h-screen bg-white dark:bg-gray-950 transition-colors duration-300 relative">
+      <!-- Particle Background -->
+      <ParticleBackground client:load particleCount={40} />
+      
+      <!-- Header -->
+      <header class="fixed top-0 left-0 right-0 bg-white/80 dark:bg-gray-950/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16">
+            <a href="/" class="flex items-center gap-3">
+              <ShoppingCart className="size-8 text-[#DE1E2F]" />
+              <div>
+                <h1 class="text-[#DE1E2F] dark:text-[#F04555]">Manual de Usuario</h1>
+                <p class="text-xs text-gray-600 dark:text-gray-400">La Rebaja - Versión 2.0</p>
+              </div>
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-1">
+              {sections.slice(0, 5).map((section) => (
+                <a
+                  href={section.id}
+                  class={`px-3 py-2 rounded-lg text-sm transition-all ${
+                    currentPage === section.id
+                      ? 'bg-[#DE1E2F] text-white'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                  }`}
+                >
+                  {section.title}
+                </a>
+              ))}
+              
+              <!-- Theme Toggle Button -->
+              <ThemeToggle client:load />
+            </nav>
+            
+            <!-- Mobile: Theme Toggle and Menu Button -->
+            <div class="lg:hidden flex items-center gap-2">
+              <ThemeToggle client:load />
+              <button
+                id="mobile-menu-btn"
+                class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                aria-label="Toggle menu"
+              >
+                <svg class="size-6 text-gray-700 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="h-1 bg-gray-200 dark:bg-gray-700">
+          <div
+            class="h-full bg-[#DE1E2F] transition-all duration-500"
+            style={`width: ${progress}%`}
+          />
+        </div>
+      </header>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden">
+        <div class="fixed left-0 top-16 bottom-0 w-72 bg-white dark:bg-gray-900 shadow-xl overflow-y-auto">
+          <nav class="p-4">
+            {sections.map((section) => (
+              <a
+                href={section.id}
+                class={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-all mb-2 ${
+                  currentPage === section.id
+                    ? 'bg-[#DE1E2F] text-white'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                }`}
+              >
+                <span>{section.title}</span>
+                <ChevronRight className="size-4 ml-auto" />
+              </a>
+            ))}
+          </nav>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <main class="pt-20 min-h-screen">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <slot />
+        </div>
+      </main>
+
+      <!-- Floating Navigation -->
+      {currentPage !== '/' && (
+        <div class="hidden lg:block fixed right-8 top-1/2 -translate-y-1/2 bg-white dark:bg-gray-900 rounded-2xl shadow-lg p-3 border border-gray-200 dark:border-gray-700">
+          <div class="flex flex-col gap-2">
+            {sections.map((section) => (
+              <a
+                href={section.id}
+                class={`p-2 rounded-lg transition-all relative group ${
+                  currentPage === section.id
+                    ? 'bg-[#DE1E2F] text-white'
+                    : 'text-gray-400 hover:text-[#DE1E2F] hover:bg-[#FFD84F]/10'
+                }`}
+                title={section.title}
+              >
+                <span class="sr-only">{section.title}</span>
+                <div class="size-5">
+                  {section.icon === 'Home' && <Home className="size-5" />}
+                  {section.icon === 'BookOpen' && <BookOpen className="size-5" />}
+                  {section.icon === 'Settings' && <Settings className="size-5" />}
+                  {section.icon === 'MessageCircle' && <MessageCircle className="size-5" />}
+                  {section.icon === 'ShoppingCart' && <ShoppingCart className="size-5" />}
+                </div>
+                <span class="absolute right-full mr-2 px-3 py-1 bg-gray-900 dark:bg-gray-700 text-white text-xs rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                  {section.title}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+
+    <script>
+      function setupMobileMenu() {
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn?.addEventListener('click', () => {
+          mobileMenu?.classList.toggle('hidden');
+        });
+        
+        mobileMenu?.addEventListener('click', (e) => {
+          if (e.target === mobileMenu) {
+            mobileMenu.classList.add('hidden');
+          }
+        });
+      }
+      
+      // Ejecutar al cargar la página
+      setupMobileMenu();
+      
+      // Re-ejecutar después de cada transición
+      document.addEventListener('astro:after-swap', () => {
+        setupMobileMenu();
+        
+        // Persistir tema durante navegación
+        const theme = localStorage.getItem('theme') || 'light';
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      });
+    </script>
+  </body>
+</html>

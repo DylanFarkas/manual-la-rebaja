@@ -1,0 +1,8 @@
+---
+import ManualLayout from '../../layouts/ManualLayout.astro';
+import { FlujoCuenta } from '../../components/FlujoCuenta';
+---
+
+<ManualLayout title="Mi Cuenta" currentPage="/flujos/cuenta">
+  <FlujoCuenta client:load />
+</ManualLayout>

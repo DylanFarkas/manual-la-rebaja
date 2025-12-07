@@ -1,0 +1,8 @@
+---
+import ManualLayout from '../layouts/ManualLayout.astro';
+import { Glosario as GlosarioComponent } from '../components/Glosario';
+---
+
+<ManualLayout title="Glosario" currentPage="/glosario">
+  <GlosarioComponent client:load />
+</ManualLayout>

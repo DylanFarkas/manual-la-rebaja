@@ -1,0 +1,103 @@
+@custom-variant dark (&:is(.dark *));
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* La Rebaja Brand Colors */
+  --rebaja-red: #DE1E2F;
+  --rebaja-red-dark: #B01825;
+  --rebaja-red-light: #F04555;
+  --rebaja-yellow: #FFD84F;
+  --rebaja-yellow-dark: #E5C23E;
+  --rebaja-yellow-light: #FFE380;
+}
+
+/* Prevenir flash durante View Transitions */
+html {
+  background-color: #fff;
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+html.dark {
+  background-color: #030712;
+}
+
+body {
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+/* Personalizar View Transitions */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+
+@theme inline {  
+  /* La Rebaja Brand Colors */
+  --color-rebaja-red: var(--rebaja-red);
+  --color-rebaja-red-dark: var(--rebaja-red-dark);
+  --color-rebaja-red-light: var(--rebaja-red-light);
+  --color-rebaja-yellow: var(--rebaja-yellow);
+  --color-rebaja-yellow-dark: var(--rebaja-yellow-dark);
+  --color-rebaja-yellow-light: var(--rebaja-yellow-light);
+}
+
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=' text-']), :not(:has([class^='text-'])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}

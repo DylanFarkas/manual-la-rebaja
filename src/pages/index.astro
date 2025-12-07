@@ -1,11 +1,88 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import ManualLayout from '../layouts/ManualLayout.astro';
+import { ShoppingCart, Sparkles, ArrowRight, Home, Bot, UserCircle, ShoppingBag } from 'lucide-react';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<ManualLayout title="Inicio" currentPage="/">
+  <div class="min-h-[calc(100vh-8rem)] flex items-center justify-center">
+    <div class="text-center max-w-4xl mx-auto">
+      <!-- Animated Icon -->
+      <div class="relative inline-block mb-8">
+        <div class="absolute inset-0 bg-[#DE1E2F]/20 blur-3xl rounded-full animate-pulse" />
+        <div class="relative bg-[#DE1E2F] p-8 rounded-3xl shadow-2xl dark:shadow-[#DE1E2F]/20">
+          <ShoppingCart className="size-24 text-white" />
+        </div>
+        <div class="absolute -top-2 -right-2">
+          <Sparkles className="size-8 text-yellow-400 animate-bounce" />
+        </div>
+      </div>
+
+      <!-- Title -->
+      <h1 class="text-6xl mb-4 text-[#DE1E2F]">
+        Manual de Usuario
+      </h1>
+      <h2 class="text-4xl mb-6 text-gray-800 dark:text-gray-200">La Rebaja App</h2>
+      
+      <!-- Subtitle -->
+      <p class="text-xl text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
+        Descubre todas las mejoras de experiencia de usuario que hemos preparado para ti. 
+        Una guía interactiva y fácil de seguir.
+      </p>
+
+      <!-- Version Badge -->
+      <div class="inline-flex items-center gap-2 bg-blue-50 dark:bg-gray-800 border border-blue-200 dark:border-gray-700 rounded-full px-6 py-3 mb-12">
+        <span class="size-2 bg-green-500 rounded-full animate-pulse" />
+        <span class="text-blue-900 dark:text-blue-400">Versión 2.0</span>
+        <span class="text-gray-400">•</span>
+        <span class="text-gray-600 dark:text-gray-400">Diciembre 2025</span>
+      </div>
+
+      <!-- Features Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border border-gray-200 dark:border-gray-700">
+          <div class="bg-[#DE1E2F] size-16 rounded-xl flex items-center justify-center mx-auto mb-3">
+            <Home className="size-8 text-white" />
+          </div>
+          <h3 class="text-gray-800 dark:text-gray-200">Home Mejorado</h3>
+        </div>
+
+        <div class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border border-gray-200 dark:border-gray-700">
+          <div class="bg-[#E5C23E] size-16 rounded-xl flex items-center justify-center mx-auto mb-3">
+            <Bot className="size-8 text-white" />
+          </div>
+          <h3 class="text-gray-800 dark:text-gray-200">Asistente Virtual</h3>
+        </div>
+
+        <div class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border border-gray-200 dark:border-gray-700">
+          <div class="bg-[#DE1E2F] size-16 rounded-xl flex items-center justify-center mx-auto mb-3">
+            <UserCircle className="size-8 text-white" />
+          </div>
+          <h3 class="text-gray-800 dark:text-gray-200">Mi Cuenta</h3>
+        </div>
+
+        <div class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border border-gray-200 dark:border-gray-700">
+          <div class="bg-[#E5C23E] size-16 rounded-xl flex items-center justify-center mx-auto mb-3">
+            <ShoppingBag className="size-8 text-white" />
+          </div>
+          <h3 class="text-gray-800 dark:text-gray-200">Compra Fácil</h3>
+        </div>
+      </div>
+
+      <!-- CTA Button -->
+      <a
+        href="/introduccion"
+        class="group bg-[#DE1E2F] text-white px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 inline-flex items-center gap-3"
+      >
+        <span class="text-xl">Comenzar el tour</span>
+        <ArrowRight className="size-6 group-hover:translate-x-1 transition-transform" />
+      </a>
+
+      <!-- Footer Info -->
+      <div class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-700">
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+          Manual creado por el equipo de UX de La Rebaja
+        </p>
+      </div>
+    </div>
+  </div>
+</ManualLayout>
