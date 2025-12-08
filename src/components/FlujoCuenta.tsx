@@ -75,11 +75,11 @@ export function FlujoCuenta({ onNext }: FlujoCuentaProps) {
     <div className="max-w-5xl mx-auto">
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
-        <div className="bg-linear-to-br from-pink-500 to-pink-600 p-4 rounded-2xl">
+        <div className="bg-rebaja-red-light dark:bg-rebaja-red-dark p-4 rounded-2xl">
           <User className="size-8 text-white" />
         </div>
         <div>
-          <h1 className="text-4xl bg-linear-to-r from-pink-600 to-orange-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl bg-linear-to-r from-red-600 to-red-600 bg-clip-text text-transparent">
             Mi Cuenta
           </h1>
           <p className="text-gray-600">Tu espacio personal en La Rebaja</p>
@@ -108,7 +108,7 @@ export function FlujoCuenta({ onNext }: FlujoCuentaProps) {
                 key={index}
                 onClick={() => setCurrentStep(index)}
                 className={`h-2 rounded-full transition-all ${
-                  currentStep === index ? 'w-8 bg-pink-600' : 'w-2 bg-gray-300'
+                  currentStep === index ? 'w-8 bg-red-600' : 'w-2 bg-gray-300'
                 }`}
               />
             ))}
@@ -120,7 +120,7 @@ export function FlujoCuenta({ onNext }: FlujoCuentaProps) {
           {/* Current Step Info */}
           <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-xl mb-6 border border-gray-200 dark:border-gray-700 p-8">
             <div className="flex items-center gap-3 mb-4">
-              <div className="bg-pink-100 text-pink-600 size-10 rounded-full flex items-center justify-center">
+              <div className="bg-pink-100 text-red-600 size-10 rounded-full flex items-center justify-center">
                 {currentStep + 1}
               </div>
               <h2 className="text-2xl text-gray-800 dark:text-white">{steps[currentStep].title}</h2>
@@ -131,13 +131,13 @@ export function FlujoCuenta({ onNext }: FlujoCuentaProps) {
             {/* Tips */}
             <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 border border-[#FFD84F]/30 dark:border-[#FFD84F]/20">
               <div className="flex items-center gap-2 mb-4">
-                <Shield className="size-5 text-pink-600" />
+                <Shield className="size-5 text-red-600" />
                 <h3 className="text-gray-800 dark:text-gray-200">Consejos útiles</h3>
               </div>
               <ul className="space-y-3">
                 {steps[currentStep].tips.map((tip, index) => (
                   <li key={index} className="flex items-start gap-3">
-                    <ChevronRight className="size-5 text-pink-600 mt-0.5 shrink-0" />
+                    <ChevronRight className="size-5 text-red-600 mt-0.5 shrink-0" />
                     <span className="text-sm text-gray-700 dark:text-gray-300">{tip}</span>
                   </li>
                 ))}
@@ -171,7 +171,7 @@ export function FlujoCuenta({ onNext }: FlujoCuentaProps) {
             {currentStep > 0 && (
               <button
                 onClick={() => setCurrentStep(currentStep - 1)}
-                className="flex-1 bg-gray-100 text-gray-700 px-6 py-3 rounded-full hover:bg-gray-200 transition-all"
+                className="flex-1 bg-gray-100 text-gray-700 px-6 py-3 rounded-full hover:bg-gray-200 transition-all cursor-pointer"
               >
                 Anterior
               </button>
@@ -179,7 +179,7 @@ export function FlujoCuenta({ onNext }: FlujoCuentaProps) {
             {currentStep < steps.length - 1 ? (
               <button
                 onClick={() => setCurrentStep(currentStep + 1)}
-                className="flex-1 bg-[#DE1E2F] text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all"
+                className="flex-1 bg-[#DE1E2F] text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all cursor-pointer hover:bg-red-800"
               >
                 Siguiente
               </button>

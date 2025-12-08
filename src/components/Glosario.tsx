@@ -37,7 +37,7 @@ export function Glosario() {
     <div className="max-w-4xl mx-auto">
       {/* Header */}
       <div className="text-center mb-12">
-        <div className="inline-block bg-linear-to-br from-indigo-500 to-purple-600 p-6 rounded-3xl mb-6">
+        <div className="inline-block bg-linear-to-br from-red-500 to-red-500 p-6 rounded-3xl mb-6">
           <BookOpen className="size-16 text-white" />
         </div>
         <h1 className="text-5xl mb-4 text-[#DE1E2F]">
@@ -69,7 +69,7 @@ export function Glosario() {
             onClick={() => setSelectedLetter(null)}
             className={`size-10 rounded-lg transition-all ${
               selectedLetter === null
-                ? 'bg-linear-to-r from-[#DE1E2F] to-[#FFD84F] text-white shadow-md'
+                ? 'bg-yellow-500 text-white shadow-md'
                 : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
             }`}
           >
@@ -103,7 +103,7 @@ export function Glosario() {
               className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all border border-gray-200 dark:border-gray-700"
             >
               <div className="flex items-start gap-4">
-                <div className="bg-linear-to-br from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 size-12 rounded-xl flex items-center justify-center shrink-0">
+                <div className="bg-gray-100 dark:bg-gray-800 size-12 rounded-xl flex items-center justify-center shrink-0">
                   <span className="text-indigo-600 dark:text-indigo-400">{item.term.charAt(0)}</span>
                 </div>
                 <div className="flex-1">
@@ -125,7 +125,7 @@ export function Glosario() {
       </div>
 
       {/* Info Card */}
-      <div className="bg-linear-to-r from-[#FFD84F]/20 to-[#FFE380]/20 dark:from-[#FFD84F]/10 dark:to-[#FFE380]/10 rounded-3xl p-8 border border-[#FFD84F]/30 dark:border-[#FFD84F]/20">
+      {/* <div className="bg-linear-to-r from-[#FFD84F]/20 to-[#FFE380]/20 dark:from-[#FFD84F]/10 dark:to-[#FFE380]/10 rounded-3xl p-8 border border-[#FFD84F]/30 dark:border-[#FFD84F]/20">
         <div className="flex items-start gap-4">
           <Lightbulb className="size-10 text-indigo-600 shrink-0" />
           <div>
@@ -139,7 +139,7 @@ export function Glosario() {
             </button>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Completion Message */}
       <div className="mt-12 bg-[#DE1E2F] rounded-3xl shadow-xl p-8 text-white text-center">
@@ -147,15 +147,19 @@ export function Glosario() {
         <h2 className="text-3xl mb-3">¡Felicitaciones!</h2>
         <p className="text-lg text-green-50 mb-6">
           Has completado el manual de usuario de La Rebaja. Ahora estás listo para 
-          aprovechar al máximo todas las funcionalidades de nuestra app.
+          aprovechar al máximo todas las funcionalidades de la app.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button className="bg-white text-[#DE1E2F] px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105">
+          <a
+            href='/'
+            className="bg-white text-[#DE1E2F] px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105">
             Volver al Inicio
-          </button>
-          <button className="bg-[#FFD84F] text-gray-900 px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105">
+          </a>
+          <a
+            href='https://www.larebajavirtual.com' 
+            className="bg-[#FFD84F] text-gray-900 px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 cursor-pointer">
             Abrir La Rebaja App
-          </button>
+          </a>
         </div>
       </div>
     </div>

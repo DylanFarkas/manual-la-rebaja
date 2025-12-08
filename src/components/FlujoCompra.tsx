@@ -28,6 +28,22 @@ export function FlujoCompra({ onNext }: FlujoCompraProps) {
   const [imageScale, setImageScale] = useState(1);
   const [imagePosition, setImagePosition] = useState({ x: 0, y: 0 });
 
+  // Scroll up and advance step
+  const handleNext = () => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    setCurrentStep((prev) => Math.min(prev + 1, steps.length - 1));
+  };
+
+  // Scroll up and call external onNext if present
+  const handleFinish = () => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    if (onNext) onNext();
+  };
+
   const steps = [
     {
       title: 'Detalle del Producto',
@@ -134,11 +150,11 @@ export function FlujoCompra({ onNext }: FlujoCompraProps) {
     <div className="max-w-5xl mx-auto">
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
-        <div className="bg-linear-to-br from-green-500 to-green-600 p-4 rounded-2xl">
+        <div className="bg-linear-to-br from-green-600 to-green-600 p-4 rounded-2xl">
           <ShoppingCart className="size-8 text-white" />
         </div>
         <div>
-          <h1 className="text-4xl bg-linear-to-r from-green-600 to-teal-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl bg-linear-to-r from-green-600 to-green-600 bg-clip-text text-transparent">
             Proceso de Compra
           </h1>
           <p className="text-gray-600 dark:text-gray-400">De carrito a confirmación en minutos</p>
@@ -243,21 +259,21 @@ export function FlujoCompra({ onNext }: FlujoCompraProps) {
             {currentStep > 0 && (
               <button
                 onClick={() => setCurrentStep(currentStep - 1)}
-                className="flex-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-all"
+                className="flex-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-all cursor-pointer"
               >
                 Anterior
               </button>
             )}
             {currentStep < steps.length - 1 ? (
               <button
-                onClick={() => setCurrentStep(currentStep + 1)}
-                className="flex-1 bg-[#DE1E2F] text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all"
+                onClick={handleNext}
+                className="flex-1 bg-[#DE1E2F] text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all cursor-pointer hover:bg-red-800"
               >
                 Siguiente
               </button>
             ) : onNext ? (
               <button
-                onClick={onNext}
+                onClick={handleFinish}
                 className="flex-1 group bg-[#DE1E2F] text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 inline-flex items-center justify-center gap-2"
               >
                 <span>Preguntas Frecuentes</span>

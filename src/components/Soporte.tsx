@@ -9,7 +9,7 @@ export function Soporte({ onNext }: SoporteProps) {
     <div className="max-w-5xl mx-auto">
       {/* Header */}
       <div className="text-center mb-12">
-        <div className="inline-block bg-linear-to-br from-green-500 to-teal-600 p-6 rounded-3xl mb-6">
+        <div className="inline-block bg-linear-to-br from-yellow-500 to-yellow-500 p-6 rounded-3xl mb-6">
           <MessageCircle className="size-16 text-white" />
         </div>
         <h1 className="text-5xl mb-4 text-[#DE1E2F]">
@@ -66,7 +66,7 @@ export function Soporte({ onNext }: SoporteProps) {
       </div>
 
       {/* Contact Form */}
-      <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-xl p-8 mb-8 border border-gray-200 dark:border-gray-700">
+      {/* <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-xl p-8 mb-8 border border-gray-200 dark:border-gray-700">
         <h2 className="text-2xl text-gray-800 dark:text-gray-200 mb-6">Envíanos un Mensaje</h2>
         
         <form className="space-y-6">
@@ -118,13 +118,13 @@ export function Soporte({ onNext }: SoporteProps) {
             <span>Enviar Mensaje</span>
           </button>
         </form>
-      </div>
+      </div> */}
 
       {/* Office Info */}
       <div className="grid md:grid-cols-2 gap-6 mb-8">
         <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-xl p-8 border border-gray-200 dark:border-gray-700">
           <div className="flex items-start gap-4 mb-6">
-            <div className="bg-blue-100 dark:bg-blue-900/30 p-3 rounded-xl">
+            <div className="bg-gray-100 dark:bg-gray-800 p-3 rounded-xl">
               <Clock className="size-6 text-blue-600" />
             </div>
             <div>
@@ -141,7 +141,7 @@ export function Soporte({ onNext }: SoporteProps) {
 
         <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-xl p-8 border border-gray-200 dark:border-gray-700">
           <div className="flex items-start gap-4 mb-6">
-            <div className="bg-purple-100 dark:bg-purple-900/30 p-3 rounded-xl">
+            <div className="bg-gray-100 dark:bg-gray-800 p-3 rounded-xl">
               <MapPin className="size-6 text-purple-600" />
             </div>
             <div>
@@ -158,7 +158,7 @@ export function Soporte({ onNext }: SoporteProps) {
       </div>
 
       {/* Tips */}
-      <div className="bg-linear-to-r from-[#FFD84F]/20 to-[#FFE380]/20 dark:from-[#FFD84F]/10 dark:to-[#FFE380]/10 rounded-3xl p-8 border border-[#FFD84F]/30 dark:border-[#FFD84F]/20 mb-8">
+      <div className="bg-gray-50 dark:bg-gray-900 rounded-3xl p-8 border border-gray-200 dark:border-gray-700 mb-8">
         <div className="flex items-start gap-3 mb-4">
           <Lightbulb className="size-6 text-blue-600 shrink-0 mt-1" />
           <h3 className="text-xl text-gray-800 dark:text-gray-200">Consejos para obtener ayuda más rápido</h3>
@@ -188,22 +188,22 @@ export function Soporte({ onNext }: SoporteProps) {
         <h2 className="text-2xl text-gray-800 dark:text-gray-200 mb-6">Síguenos en Redes Sociales</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { name: 'Facebook', color: 'bg-blue-600', icon: 'Facebook' },
-            { name: 'Instagram', color: 'bg-pink-600', icon: 'Instagram' },
-            { name: 'Twitter', color: 'bg-blue-400', icon: 'Twitter' },
-            { name: 'YouTube', color: 'bg-red-600', icon: 'Youtube' }
+            { name: 'Facebook', color: 'bg-gray-50 dark:bg-gray-800', icon: 'Facebook' },
+            { name: 'Instagram', color: 'bg-gray-50 dark:bg-gray-800', icon: 'Instagram' },
+            { name: 'Twitter', color: 'bg-gray-50 dark:bg-gray-800', icon: 'Twitter' },
+            { name: 'YouTube', color: 'bg-gray-50 dark:bg-gray-800', icon: 'Youtube' }
           ].map((social, index) => (
             <button
               key={index}
               className={`${social.color} text-white p-4 rounded-2xl hover:shadow-lg transition-all hover:scale-105`}
             >
               <div className="mb-2 flex justify-center">
-                {social.icon === 'Facebook' && <Facebook className="size-8" />}
-                {social.icon === 'Instagram' && <Instagram className="size-8" />}
-                {social.icon === 'Twitter' && <Twitter className="size-8" />}
-                {social.icon === 'Youtube' && <Youtube className="size-8" />}
+                {social.icon === 'Facebook' && <Facebook className="size-8 text-gray-600 dark:text-gray-200" />}
+                {social.icon === 'Instagram' && <Instagram className="size-8 text-gray-600 dark:text-gray-200" />}
+                {social.icon === 'Twitter' && <Twitter className="size-8 text-gray-600 dark:text-gray-200" />}
+                {social.icon === 'Youtube' && <Youtube className="size-8 text-gray-600 dark:text-gray-200" />}
               </div>
-              <div className="text-sm">{social.name}</div>
+              <div className="text-sm dark:text-gray-200 text-gray-900">{social.name}</div>
             </button>
           ))}
         </div>

@@ -29,7 +29,7 @@ export function Introduccion({ onNext }: IntroduccionProps) {
 
         {/* Cards Grid */}
         <div className="grid md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-linear-to-br from-blue-50 to-blue-100 dark:from-blue-950 dark:to-blue-900 rounded-2xl p-6 border border-blue-200 dark:border-blue-800">
+          <div className="bg-linear-to-br from-blue-50 to-blue-100 dark:from[#DE1E2F] dark:to-blue-900 rounded-2xl p-6 border border-blue-200 dark:border-blue-800">
             <Target className="size-8 text-blue-600 mb-4" />
             <h3 className="text-gray-800 dark:text-gray-200 mb-2">Objetivo</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">

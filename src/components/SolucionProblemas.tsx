@@ -115,10 +115,10 @@ export function SolucionProblemas({ onNext }: SolucionProblemasProps) {
     <div className="max-w-4xl mx-auto">
       {/* Header */}
       <div className="text-center mb-12">
-        <div className="inline-block bg-linear-to-br from-blue-500 to-purple-600 p-6 rounded-3xl mb-6">
+        <div className="inline-block bg-linear-to-br from-blue-600 to-blue-600 p-6 rounded-3xl mb-6">
           <HelpCircle className="size-16 text-white" />
         </div>
-        <h1 className="text-5xl mb-4 text-[#DE1E2F]">
+        <h1 className="text-5xl mb-4 text-blue-600">
           Preguntas Frecuentes
         </h1>
         <p className="text-xl text-gray-600 dark:text-gray-400">
@@ -225,15 +225,15 @@ export function SolucionProblemas({ onNext }: SolucionProblemasProps) {
             onClick={onNext}
             className="group bg-[#DE1E2F] text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 inline-flex items-center gap-2"
           >
-            <span>Ir a Soporte</span>
+            <span>Ir a Configuración</span>
             <ArrowRight className="size-5 group-hover:translate-x-1 transition-transform" />
           </button>
         ) : (
           <a
-            href="/soporte"
+            href="/configuracion"
             className="group bg-[#DE1E2F] text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 inline-flex items-center gap-2"
           >
-            <span>Ir a Soporte</span>
+            <span>Ir a Configuración</span>
             <ArrowRight className="size-5 group-hover:translate-x-1 transition-transform" />
           </a>
         )}

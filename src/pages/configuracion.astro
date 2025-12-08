@@ -1,0 +1,8 @@
+---
+import ManualLayout from '../layouts/ManualLayout.astro';
+import { Configuracion as ConfiguracionComponent } from '../components/Configuracion';
+---
+
+<ManualLayout title="Configuración y Mantenimiento" currentPage="/configuracion">
+  <ConfiguracionComponent client:load />
+</ManualLayout>

@@ -1,0 +1,8 @@
+---
+import ManualLayout from '../layouts/ManualLayout.astro';
+import { Requisitos as RequisitosComponent } from '../components/Requisitos';
+---
+
+<ManualLayout title="Requisitos del Sistema" currentPage="/requisitos">
+  <RequisitosComponent client:load />
+</ManualLayout>

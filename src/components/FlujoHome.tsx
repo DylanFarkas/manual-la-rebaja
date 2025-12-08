@@ -86,11 +86,11 @@ export function FlujoHome({ onNext }: FlujoHomeProps) {
     <div className="max-w-5xl mx-auto">
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
-        <div className="bg-linear-to-br from-blue-500 to-blue-600 p-4 rounded-2xl">
+        <div className="bg-linear-to-br from-blue-600 to-blue-600 p-4 rounded-2xl">
           <Home className="size-8 text-white" />
         </div>
         <div>
-          <h1 className="text-4xl bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl bg-linear-to-r from-blue-600 to-blue-600 bg-clip-text text-transparent">
             Explorar el Home
           </h1>
           <p className="text-gray-600">Tu puerta de entrada a las mejores ofertas</p>
@@ -161,7 +161,7 @@ export function FlujoHome({ onNext }: FlujoHomeProps) {
             {currentStep > 0 && (
               <button
                 onClick={() => setCurrentStep(currentStep - 1)}
-                className="flex-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-all"
+                className="flex-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-all cursor-pointer"
               >
                 Anterior
               </button>
@@ -169,7 +169,7 @@ export function FlujoHome({ onNext }: FlujoHomeProps) {
             {currentStep < steps.length - 1 ? (
               <button
                 onClick={() => setCurrentStep(currentStep + 1)}
-                className="flex-1 bg-[#DE1E2F] text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all"
+                className="flex-1 bg-[#DE1E2F] text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all cursor-pointer hover:bg-red-800"
               >
                 Siguiente
               </button>

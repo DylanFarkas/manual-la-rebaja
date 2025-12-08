@@ -86,11 +86,11 @@ export function FlujoAsistente({ onNext }: FlujoAsistenteProps) {
     <div className="max-w-5xl mx-auto">
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
-        <div className="bg-linear-to-br from-purple-500 to-purple-600 p-4 rounded-2xl">
+        <div className="bg-linear-to-br from-purple-600 to-purple-600 p-4 rounded-2xl">
           <MessageCircle className="size-8 text-white" />
         </div>
         <div>
-          <h1 className="text-4xl bg-linear-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl bg-linear-to-r from-purple-600 to-purple-600 bg-clip-text text-transparent">
             Asistente Virtual
           </h1>
           <p className="text-gray-600">Tu ayudante personal para compras inteligentes</p>
@@ -177,7 +177,7 @@ export function FlujoAsistente({ onNext }: FlujoAsistenteProps) {
             {currentStep > 0 && (
               <button
                 onClick={() => setCurrentStep(currentStep - 1)}
-                className="flex-1 bg-gray-100 text-gray-700 px-6 py-3 rounded-full hover:bg-gray-200 transition-all"
+                className="flex-1 bg-gray-100 text-gray-700 px-6 py-3 rounded-full hover:bg-gray-200 transition-all cursor-pointer"
               >
                 Anterior
               </button>
@@ -185,7 +185,7 @@ export function FlujoAsistente({ onNext }: FlujoAsistenteProps) {
             {currentStep < steps.length - 1 ? (
               <button
                 onClick={() => setCurrentStep(currentStep + 1)}
-                className="flex-1 bg-[#DE1E2F] text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all"
+                className="flex-1 bg-[#DE1E2F] text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all cursor-pointer hover:bg-red-800"
               >
                 Siguiente
               </button>
